@@ -62,7 +62,7 @@ typedef enum {
     CPOW0 = 0x05, 
     ACR   = 0x06  
 } Register;
-//------constantes para Bits de Registradores(define valores de bits especificos para configurar registradores)
+//-constantes para Bits de Registradores(define valores de bits especificos para configurar registradores)
 //definir bits pro csr, com define pois perdi a classe.
 //#define MSB_first 0x00
 //#define LSB_first 0x01
@@ -87,16 +87,16 @@ typedef enum {
 // Byte 0 (LSB - Bits 7:0 gerais)
 #define SyncClkDisable  0x20 // Valor da lib para o bit 5 deste byte
 
-// CFR Bits (Registrador 0x03 - 3 bytes / 24 bits)
+// cfr Bits (Registrador 0x03 - 3 bytes / 24 bits)
 #define DACFullScale 0x000300UL
 #define MatchPipeDelay 0x000020UL
 #define OutputSineWave 0x000001UL
 
-// ACR Bits (Registrador 0x06 - 3 bytes / 24 bits)
+// acr Bits (Registrador 0x06 - 3 bytes / 24 bits)
 #define ACR_ENUM_MultiplierEnable 0x001000UL
 
 
-// --- Funções Auxiliares ---
+// - funções Auxiliares
 //precisei expressar essas funcoes, na biblioteca estavam dentro da classe
 void pulse(uint8_t pin_to_pulse) {
     digitalWrite(pin_to_pulse, HIGH);
@@ -129,7 +129,7 @@ void write_register_bytes(uint8_t reg_addr, uint32_t value, uint8_t num_bytes) {
     spi_end();
 }
 
-// --- Funções de Controle do DDS ---
+// -Funções de Controle do DDS 
 
 // Configura quais canais estão ativos para as próximas escritas de registradores de canal
 void set_channels(uint8_t channel_mask) {
@@ -188,7 +188,7 @@ void set_clock(int mult, uint32_t extRefFreq, int32_t calibration_ppb) {
     #define MAX_U64_RECIPROCAL (~0ULL) // (2^64 - 1)
     reciprocal_core_clock = MAX_U64_RECIPROCAL / core_clock;
 
-    // --- Configurar FR1 
+    // -Configurar FR1 
     
     uint8_t fr1_byte2_msb = 0; 
     uint8_t fr1_byte1_mid = 0; 
@@ -286,7 +286,7 @@ void iniciacao(uint8_t rst_pin_param, uint8_t cs_pin_param, uint8_t upd_pin_para
 
 }
 
-// --- FUNÇÃO DE INTERRUPÇÃO (ISR) --- executa quando aperto o botao
+// -FUNÇÃO DE INTERRUPÇÃO (ISR) - executa quando aperto o botao
 void exec_list_step() {
   unsigned long interrupt_time = millis();
   if (interrupt_time - last_interrupt_time > 200) {   //verifica se ja passou 200 mili desde a ultima vez q apertei
@@ -310,7 +310,7 @@ void readline() {
   }
 }
 
-// --- Arduino Setup ---
+// -Arduino Setup
 void setup() {
     Serial.begin(2000000);
     while (!Serial);  // Pausa o código até a conexão USB ser feita
@@ -327,14 +327,14 @@ void setup() {
       freq_table_ch3[i] = 0; amp_table_ch3[i] = 0;
     }
 
-    // --- Inicializa Pinos de Controle Externos ao DDS Core ---
+    // -Inicializa Pinos de Controle Externos ao DDS Core
     pinMode(POWER_DOWN_CONTROL_PIN, OUTPUT); 
     digitalWrite(POWER_DOWN_CONTROL_PIN, LOW); // Mantém DDS ligado (LOW = ON)
 
     pinMode(SDIO_3_PIN, OUTPUT); 
     digitalWrite(SDIO_3_PIN, LOW); // Aterra SDIO_3 para modo SPI 3
     
-    //--inicializa o DDS--
+    //-inicializa o DDS
     iniciacao(RESET_PIN, CS_PIN, UPDATE_PIN, REF_CLOCK);
     Serial.println("DDS Inicializado.");
 
