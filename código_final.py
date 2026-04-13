@@ -68,9 +68,9 @@ def obter_canais_selecionados(acao="usar"):
             if all(0 <= ch <= 3 for ch in canais):
                 return canais
             else:
-                print("   ERRO: Por favor, insira apenas números de canal entre 0 e 3.")
+                print("   ERRO: Insira apenas números de canal entre 0 e 3.")
         except ValueError:
-            print("   ERRO: Entrada inválida. Use o formato '0,1,3'.")
+            print("   ERRO: Use o formato '0,1,3'.")
 
 
 def carregar_tabela():
